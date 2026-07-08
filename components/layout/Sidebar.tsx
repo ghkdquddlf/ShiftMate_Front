@@ -9,6 +9,7 @@ interface NavItem {
     label: string;
     href: string;
     icon: string;
+    badgeCount?: number;
 }
 
 interface SidebarProps {
@@ -16,7 +17,7 @@ interface SidebarProps {
     userRole?: "employee" | "manager";
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ navItems, userRole = "employee" }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ navItems }) => {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const storeId = searchParams.get("storeId");
@@ -45,23 +46,37 @@ export const Sidebar: React.FC<SidebarProps> = ({ navItems, userRole = "employee
                                 key={item.href}
                                 href={targetHref}
                                 className={cn(
-                                    "group flex items-center px-2 py-2.5 text-sm font-medium rounded-md transition-colors",
+                                    "group flex items-center justify-between gap-3 px-2 py-2.5 text-sm font-medium rounded-md transition-colors",
                                     isActive
                                         ? "bg-primary/10 text-primary"
                                         : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white"
                                 )}
                             >
-                                <span
-                                    className={cn(
-                                        "material-icons mr-3",
-                                        isActive
-                                            ? "text-primary"
-                                            : "text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
-                                    )}
-                                >
-                                    {item.icon}
+                                <span className="flex min-w-0 items-center">
+                                    <span
+                                        className={cn(
+                                            "material-icons mr-3",
+                                            isActive
+                                                ? "text-primary"
+                                                : "text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-300"
+                                        )}
+                                    >
+                                        {item.icon}
+                                    </span>
+                                    <span className="truncate">{item.label}</span>
                                 </span>
-                                {item.label}
+                                {item.badgeCount ? (
+                                    <span
+                                        className={cn(
+                                            "inline-flex min-w-6 items-center justify-center rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                                            isActive
+                                                ? "bg-primary text-white"
+                                                : "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300"
+                                        )}
+                                    >
+                                        {item.badgeCount > 99 ? "99+" : item.badgeCount}
+                                    </span>
+                                ) : null}
                             </Link>
                         );
                     })}

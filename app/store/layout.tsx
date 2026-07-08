@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import { StoreSidebar } from "@/components/domain/StoreSidebar";
+import { StoreChatShell } from "@/components/domain/chat/StoreChatShell";
 
 type StoreLayoutProps = {
   children: ReactNode;
@@ -8,11 +8,8 @@ type StoreLayoutProps = {
 
 export default function StoreLayout({ children }: StoreLayoutProps) {
   return (
-    <>
-      <Suspense fallback={null}>
-        <StoreSidebar />
-      </Suspense>
-      {children}
-    </>
+    <Suspense fallback={null}>
+      <StoreChatShell>{children}</StoreChatShell>
+    </Suspense>
   );
 }

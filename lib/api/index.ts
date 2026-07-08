@@ -1,5 +1,6 @@
 export { apiClient } from "./client";
 export { authApi } from "./auth";
+export { chatApi } from "./chat";
 export { storeApi } from "./stores";
 export { userApi } from "./users";
 export { employeeApi } from "./employees";

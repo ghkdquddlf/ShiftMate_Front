@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useStoreChat } from "@/components/domain/chat/StoreChatProvider";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { storeApi } from "@/lib/api/stores";
 
@@ -23,6 +24,7 @@ const managerNavItems = [
   { label: "스케줄", href: "/store/schedule", icon: "calendar_today" },
   { label: "출퇴근", href: "/store/attendance", icon: "schedule" },
   { label: "근무 상태", href: "/store/status", icon: "assessment" },
+  { label: "채팅", href: "/store/chat", icon: "forum" },
   { label: "대체 요청 관리", href: "/store/requests", icon: "approval" },
   { label: "직원 목록", href: "/store/staff", icon: "people" },
 ];
@@ -32,6 +34,7 @@ const employeeNavItems = [
   { label: "내 근무기록", href: "/store/my-schedule", icon: "event_note" },
   { label: "내 근태 현황", href: "/store/my-attendance", icon: "fact_check" },
   { label: "대체 근무", href: "/store/substitutes", icon: "swap_horiz" },
+  { label: "채팅", href: "/store/chat", icon: "forum" },
 ];
 
 const isStoreMemberListResDto = (value: unknown): value is StoreMemberListResDto => {
@@ -126,6 +129,7 @@ export const StoreSidebar: React.FC = () => {
   const searchParams = useSearchParams();
   const storeId = searchParams.get("storeId");
   const [userRole, setUserRole] = useState<"employee" | "manager">("employee");
+  const { totalUnread } = useStoreChat();
 
   useEffect(() => {
     let cancelled = false;
@@ -181,7 +185,12 @@ export const StoreSidebar: React.FC = () => {
     };
   }, [storeId]);
 
-  const navItems = userRole === "manager" ? managerNavItems : employeeNavItems;
+  const navItems = (userRole === "manager" ? managerNavItems : employeeNavItems).map(
+    (item) =>
+      item.href === "/store/chat"
+        ? { ...item, badgeCount: totalUnread || undefined }
+        : item,
+  );
 
   return <Sidebar navItems={navItems} userRole={userRole} />;
 };
